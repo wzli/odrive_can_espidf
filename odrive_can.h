@@ -4,9 +4,9 @@
 #include "esp_err.h"
 
 // refer to https://docs.odriverobotics.com/can-protocol
-#define ODRIVE_MSG_ID(AXIS_ID, CMD_ID) ((AXIS_ID << 5) | CMD_ID)
-#define ODRIVE_AXIS_ID(MSG_ID) (MSG_ID >> 5)
-#define ODRIVE_CMD_ID(MSG_ID) (MSG_ID & 0x1F)
+#define ODRIVE_MSG_ID(AXIS_ID, CMD_ID) (((AXIS_ID) << 5) | (CMD_ID))
+#define ODRIVE_AXIS_ID(MSG_ID) ((MSG_ID) >> 5)
+#define ODRIVE_CMD_ID(MSG_ID) ((MSG_ID) & 0x1F)
 
 // Command IDs
 #define ODRIVE_CMD_CANOPEN_NMT 0x00
@@ -35,6 +35,7 @@
 #define ODRIVE_CMD_GET_VBUS_VOLTAGE 0x17
 #define ODRIVE_CMD_CLEAR_ERRORS 0x18
 #define ODRIVE_CMD_SET_LINEAR_COUNT 0x19
+// Full 11-bit CANopen heartbeat base ID (0x700 + node_id), not a 5-bit cmd_id.
 #define ODRIVE_CMD_CANOPEN_HEARTBEAT 0x700
 
 // Protocol Constants
